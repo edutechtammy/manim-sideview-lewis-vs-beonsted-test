@@ -101,7 +101,7 @@ class ApplicationAssessment(Scene):
         cu_ion = MathTex("Cu^{2+}", color=RED, font_size=56)
         cu_ion.shift(LEFT * 3 + UP * 0.3)
         
-        cu_label = Text("Lewis Acid", font_size=18, color=RED)
+        cu_label = Text("Lewis Acid", font_size=20, color=RED)
         cu_label.next_to(cu_ion, DOWN, buff=0.2)
         
         # Multiple NH₃ molecules
@@ -111,7 +111,7 @@ class ApplicationAssessment(Scene):
         nh3_count = MathTex("4 \\ NH_3", color=BLUE, font_size=56)
         nh3_count.shift(RIGHT * 0.5 + UP * 0.3)
         
-        nh3_count_label = Text("Lewis Bases", font_size=18, color=BLUE)
+        nh3_count_label = Text("Lewis Bases", font_size=20, color=BLUE)
         nh3_count_label.next_to(nh3_count, DOWN, buff=0.2)
         
         self.play(
@@ -147,7 +147,7 @@ class ApplicationAssessment(Scene):
         
         flowchart_title = Text("How to Identify Lewis Acids & Bases", 
                               font_size=36, weight=BOLD, color=YELLOW)
-        flowchart_title.shift(UP * 3)
+        flowchart_title.shift(UP * 2.9)
         
         self.play(Write(flowchart_title))
         self.wait(0.5)
@@ -178,7 +178,7 @@ class ApplicationAssessment(Scene):
         yes_label = Text("YES", font_size=20, color=BLUE, weight=BOLD)
         yes_label.next_to(arrow_yes.get_start(), LEFT, buff=0.2)
         
-        base_box = Rectangle(width=3, height=1.2, color=BLUE, stroke_width=3, fill_opacity=0.2, fill_color=BLUE)
+        base_box = Rectangle(width=3, height=1.2, color=BLUE, stroke_width=3)
         base_box.shift(LEFT * 3.5 + DOWN * 1.8)
         base_box_text = Text("LEWIS BASE\n(Electron donor)", font_size=20, color=BLUE, weight=BOLD)
         base_box_text.move_to(base_box.get_center())
@@ -198,8 +198,8 @@ class ApplicationAssessment(Scene):
         no_label.next_to(arrow_no.get_start(), RIGHT, buff=0.2)
         
         acid_check = Text("Check for:\n• Empty orbitals\n• Electron deficiency", 
-                         font_size=18, color=RED)
-        acid_check.shift(RIGHT * 3.5 + DOWN * 0.5)
+                         font_size=20, color=RED)
+        acid_check.shift(RIGHT * 3.5 + DOWN * 1.2)
         
         self.play(
             Create(arrow_no),
@@ -208,10 +208,10 @@ class ApplicationAssessment(Scene):
         )
         self.wait(0.5)
         
-        arrow_acid = Arrow(acid_check.get_bottom(), RIGHT * 3.5 + DOWN * 1.3, 
+        arrow_acid = Arrow(acid_check.get_bottom(), RIGHT * 3.5 + DOWN * 2.0, 
                           buff=0.1, color=RED, stroke_width=3)
         
-        acid_box = Rectangle(width=3, height=1.2, color=RED, stroke_width=3, fill_opacity=0.2, fill_color=RED)
+        acid_box = Rectangle(width=3, height=1.2, color=RED, stroke_width=3)
         acid_box.shift(RIGHT * 3.5 + DOWN * 2.2)
         acid_box_text = Text("LEWIS ACID\n(Electron acceptor)", font_size=20, color=RED, weight=BOLD)
         acid_box_text.move_to(acid_box.get_center())

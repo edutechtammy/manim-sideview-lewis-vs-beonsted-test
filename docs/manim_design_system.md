@@ -78,6 +78,115 @@ right_x = -3.2 to -3.0 (bases) or 4.8 (acids)
 ```
 
 ### 3. Vertical Stack
+
+## Visual Isolation: Background Rectangles for Complex Elements
+
+### Critical Rule: Always Provide Background Isolation for Overlapping Content
+
+**Problem:** Tables, text boxes, and complex elements placed over other content (reactions, formulas, animations) create visual noise that makes the foreground content difficult or impossible to read, even if font sizes are correct.
+
+**Solution:** Create opaque or semi-transparent background rectangles behind any element that might overlap with other content.
+
+### When to Use Background Isolation
+
+Use background rectangles in these scenarios:
+1. **Tables** - Always, as they typically contain multiple rows/columns of text
+2. **Text overlays** - Emphasis boxes, callouts, annotations over animations
+3. **Multi-line text blocks** - Any paragraph or list over complex visuals
+4. **Comparison boxes** - Side-by-side text that sits over reactions or diagrams
+
+### Pattern: Dynamic Background Creation
+
+**Step 1: Create the foreground element first**
+```python
+# Example: Table
+table = Table(
+    table_data,
+    include_outer_lines=True,
+    line_config={"stroke_width": 2, "color": WHITE}
+).scale(0.55)
+table.to_edge(DOWN).shift(UP * 0.5)
+```
+
+**Step 2: Measure its dimensions**
+```python
+table_width = table.width
+table_height = table.height
+```
+
+**Step 3: Create background with padding**
+```python
+table_bg = Rectangle(
+    width=table_width + 0.4,   # Add 0.2 padding per side
+    height=table_height + 0.4,  # Add 0.2 padding top/bottom
+    fill_color=BLACK,
+    fill_opacity=0.85,          # 85% opaque blocks underlying content
+    stroke_width=0              # No border (element has its own)
+)
+table_bg.move_to(table.get_center())
+```
+
+**Step 4: Animate background before foreground**
+```python
+self.play(FadeIn(table_bg))   # Background first
+self.play(Create(table))       # Then foreground element
+```
+
+### Opacity Guidelines
+
+**For different background scenarios:**
+- **85% opacity (0.85)**: Standard for blocking text/reactions underneath
+- **90-95% opacity**: When you need complete isolation (very busy backgrounds)
+- **70-80% opacity**: When you want slight hint of underlying content visible
+- **15-30% opacity**: DO NOT USE - insufficient isolation, creates visual confusion
+
+### Padding Guidelines
+
+**Recommended padding around elements:**
+- **Tables**: 0.3-0.5 units on all sides
+- **Text boxes**: 0.4-0.6 units horizontal, 0.2-0.4 units vertical
+- **Emphasis boxes**: Larger padding (0.5-1.0 units) for visual breathing room
+- **Compact annotations**: Minimal padding (0.2 units) when space is tight
+
+### Why This Matters
+
+**Without background isolation:**
+- Table text competes with reaction equations behind it
+- "What to watch" overlaps with "H⁺ movement"
+- Color-coded columns blend with underlying colored formulas
+- Cognitive load increases - students must mentally separate layers
+
+**With background isolation:**
+- Clean visual hierarchy - foreground is clearly distinct from background
+- No competing text or visual elements
+- Professional appearance
+- Reduced cognitive load - information is clearly presented
+
+### Common Mistake: Forgetting Background When Content Changes
+
+```python
+# ❌ Problem: Added table without considering what's underneath
+self.play(Create(table))  # Table appears over reactions - unreadable
+
+# ✅ Solution: Always ask "What's beneath this element?"
+# If answer is "other content", add background first
+table_bg = Rectangle(...)
+self.play(FadeIn(table_bg))
+self.play(Create(table))
+```
+
+### Design Checklist Before Implementing
+
+Before coding any table, text box, or overlay element, ask:
+1. ✓ Is there other content beneath this position?
+2. ✓ Will the foreground element be readable with background showing through?
+3. ✓ Do I need a background rectangle for isolation?
+4. ✓ What opacity level provides complete isolation?
+5. ✓ How much padding creates comfortable visual separation?
+
+**Default assumption:** If in doubt, add background. Better to have clean isolation than discover readability issues after rendering.
+
+### 3. Vertical Stack
 ```python
 # Title area
 title_y = 3.0 to 3.5
@@ -225,3 +334,89 @@ Before final render:
 - Yellow + Blue: Excellent contrast, use for emphasis on bases
 - Yellow + Red: Excellent contrast, use for emphasis on acids
 - Green + Yellow: Good contrast, use for products with emphasis
+
+## Flowchart and Directional Arrow Guidelines
+
+### Critical Pedagogical Rule: Arrow Endpoints Must Be Visually Clear
+
+**Problem:** When arrows terminate directly ON TOP OF text or pierce through text elements, students cannot clearly trace the logical flow. The visual relationship between decision points and outcomes becomes ambiguous.
+
+**Why This Matters:**
+- Students need to follow visual pathways to understand sequences and logic
+- Arrow endpoints indicate "what happens next" or "where to look"
+- Overlapping arrows and text break the narrative thread
+
+### Arrow Termination Rules
+
+1. **Arrows TO text elements:**
+   - Terminate ABOVE the text with clear spacing (0.3-0.5 unit buffer minimum)
+   - OR connect to a container (box/rectangle) that surrounds the text
+   - Never have arrowhead overlap the first line of text
+
+2. **Arrows FROM text elements:**
+   - Originate from clear anchor points (edges of boxes, not middle of text)
+   - Use container rectangles around decision text for professional appearance
+
+3. **Arrow spacing verification:**
+   ```python
+   # BAD: Arrow pierces through text
+   arrow = Arrow(start, text_element.get_center())  # Overlaps text
+   
+   # GOOD: Arrow terminates above text with spacing
+   arrow = Arrow(start, text_element.get_top() + UP * 0.3)  # Clear endpoint
+   
+   # BETTER: Arrow points to container
+   text_box = Rectangle(around text)
+   arrow = Arrow(start, text_box.get_top())  # Points to box, not text
+   ```
+
+### Flowchart-Specific Patterns
+
+**Decision Diamonds/Boxes:**
+- Always put decision text inside a container (rectangle or diamond shape)
+- Arrows should connect to container edges, not floating text
+- Use `.get_left()`, `.get_right()`, `.get_bottom()` for clean connection points
+
+**Path Labels (YES/NO):**
+- Position labels BESIDE arrows, not on top of them
+- Use `.next_to(arrow.get_start(), direction, buff=0.2)` for consistent spacing
+
+**Outcome Boxes:**
+- If an arrow points to an outcome, ensure the outcome text is in a box/rectangle
+- Arrow should terminate at box edge or slightly above with spacing
+
+### Before-Implementation Checklist for Flowcharts
+
+Ask yourself:
+1. Can a student clearly trace each arrow from start to endpoint?
+2. Is there visual space between arrowheads and text?
+3. Are decision points clearly distinguished from outcomes?
+4. Do arrows connect to box edges rather than floating text?
+5. Can you follow the "YES" and "NO" paths without confusion?
+
+### Common Mistake: Arrow-Text Overlap
+
+**Symptom:** Arrowhead appears to pierce through or sit on top of text
+**Diagnosis:** Arrow endpoint position set to text center or insufficient buffer
+**Fix:** 
+```python
+# Instead of:
+arrow = Arrow(start, text.get_center())
+
+# Use:
+arrow = Arrow(start, text.get_top() + UP * 0.4)  # Terminates above with spacing
+# Or create a container first:
+container = Rectangle(width=text.width + 1.0, height=text.height + 0.6)
+container.move_to(text.get_center())
+arrow = Arrow(start, container.get_top())  # Points to container
+```
+
+### Debugging Arrow Positioning
+
+If you see arrow-text overlap in screenshots:
+1. Identify WHERE the arrow endpoint is (get_center, get_top, etc.)
+2. Measure visual spacing - should see 0.3-0.5 units of black space
+3. Adjust endpoint position HIGHER (add UP * X) or connect to container
+4. Re-render and verify with close-up screenshot
+
+**Pattern Recognition Trigger:** Any time you write `Arrow(..., text_element.get_X())` where X puts the arrow near text, verify spacing in rendered output.

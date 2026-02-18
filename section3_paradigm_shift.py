@@ -47,10 +47,10 @@ class ParadigmShift(Scene):
         nh3_left.shift(LEFT * 2.5 + UP * 1.5)
         
         # Label the acid and base
-        hcl_label = Text("Acid", font_size=18, color=YELLOW)
+        hcl_label = Text("Acid", font_size=20, color=YELLOW)
         hcl_label.next_to(hcl_left, DOWN, buff=0.15)
         
-        nh3_left_label = Text("Base", font_size=18, color=BLUE)
+        nh3_left_label = Text("Base", font_size=20, color=BLUE)
         nh3_left_label.next_to(nh3_left, DOWN, buff=0.15)
         
         self.play(
@@ -112,7 +112,7 @@ class ParadigmShift(Scene):
         self.wait(0.5)
         
         # "What moves" label
-        what_moves_left = Text("WHAT MOVES: H⁺ (Proton)", font_size=22, color=YELLOW, weight=BOLD)
+        what_moves_left = Text("WHAT MOVES: H⁺ (Proton)", font_size=28, color=YELLOW, weight=BOLD)
         what_moves_left.shift(LEFT * 4 + DOWN * 2.5)
         self.play(Write(what_moves_left))
         
@@ -141,10 +141,10 @@ class ParadigmShift(Scene):
         lone_pair_nh3.next_to(nh3_right, UP, buff=0.15)
         
         # Label the acid and base
-        bf3_label = Text("Acid", font_size=18, color=RED)
+        bf3_label = Text("Acid", font_size=20, color=RED)
         bf3_label.next_to(bf3_right, DOWN, buff=0.15)
         
-        nh3_right_label = Text("Base", font_size=18, color=BLUE)
+        nh3_right_label = Text("Base", font_size=20, color=BLUE)
         nh3_right_label.next_to(nh3_right, DOWN, buff=0.15)
         
         self.play(
@@ -191,7 +191,7 @@ class ParadigmShift(Scene):
             stroke_width=6
         )
         
-        adduct_label = Text("(adduct)", font_size=20, color=GREEN)
+        adduct_label = Text("(adduct)", font_size=22, color=GREEN)
         adduct_label.next_to(adduct, DOWN, buff=0.2)
         
         self.play(
@@ -209,7 +209,7 @@ class ParadigmShift(Scene):
         self.play(FadeOut(bond_highlight))
         
         # "What moves" label
-        what_moves_right = Text("WHAT MOVES: Electron Pair", font_size=22, color=BLUE, weight=BOLD)
+        what_moves_right = Text("WHAT MOVES: Electron Pair", font_size=28, color=BLUE, weight=BOLD)
         what_moves_right.shift(RIGHT * 4 + DOWN * 2.5)
         self.play(Write(what_moves_right))
         
@@ -236,30 +236,60 @@ class ParadigmShift(Scene):
             table_data,
             include_outer_lines=True,
             line_config={"stroke_width": 2, "color": WHITE}
-        ).scale(0.35)
+        ).scale(0.55)
         table.to_edge(DOWN).shift(UP * 0.5)
         
         # Color code the table headers
         table.get_columns()[1].set_color(YELLOW)
         table.get_columns()[2].set_color(BLUE)
         
+        # Create background for table to block underlying content
+        table_bg = Rectangle(
+            width=table.width + 0.4,
+            height=table.height + 0.4,
+            fill_color=BLACK,
+            fill_opacity=0.85,
+            stroke_width=0
+        )
+        table_bg.move_to(table.get_center())
+        
         self.play(Write(table_title))
-        self.play(Create(table))
+        self.play(FadeIn(table_bg))  # Background first
+        self.play(Create(table))      # Then table
         self.wait(2)
         
-        # Critical emphasis
+        # Critical emphasis - text box positioned right of center, BF₃ highlight on far right, side-by-side
         emphasis = Text(
-            "Notice: NO hydrogen in BF₃!\nThis is ONLY explained by Lewis theory.",
+            "Notice: NO hydrogen\nin BF₃! This is ONLY\nexplained by Lewis theory.",
             font_size=24,
             color=YELLOW,
-            weight=BOLD
+            weight=BOLD,
+            line_spacing=1.2
         )
-        emphasis.next_to(bf3_right, RIGHT, buff=0.5).shift(DOWN * 0.5)
         
+        # Create box based on text dimensions with padding
+        emphasis_bg = Rectangle(
+            width=emphasis.width + 0.8,   # Slightly tighter padding for compact display
+            height=emphasis.height + 0.5,
+            fill_color=BLACK,
+            fill_opacity=0.85,
+            stroke_width=3,
+            stroke_color=YELLOW
+        )
+        # Position on RIGHT side of center line, aligned with NH₃ + BF₃ height
+        emphasis_bg.move_to(RIGHT * 2.0 + UP * 1.5)
+        
+        # Center text in box
+        emphasis.move_to(emphasis_bg.get_center())
+        
+        # Box around BF₃ to draw visual attention (on right side)
         emphasis_box = SurroundingRectangle(bf3_right, color=YELLOW, buff=0.2, stroke_width=3)
         
+        # Show text box first, then highlight BF₃ to create connection
         self.play(
-            Create(emphasis_box),
+            FadeIn(emphasis_bg),
             Write(emphasis)
         )
+        self.wait(1)
+        self.play(Create(emphasis_box))
         self.wait(3)

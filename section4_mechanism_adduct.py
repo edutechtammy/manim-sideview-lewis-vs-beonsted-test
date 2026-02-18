@@ -43,7 +43,7 @@ class MechanismAdduct(Scene):
         
         nh3_label = Text("Lewis Base", font_size=24, color=BLUE, weight=BOLD)
         nh3_label.next_to(nh3, DOWN, buff=0.5)
-        nh3_sublabel = Text("(Electron pair donor)", font_size=18, color=BLUE)
+        nh3_sublabel = Text("(Electron pair donor)", font_size=20, color=BLUE)
         nh3_sublabel.next_to(nh3_label, DOWN, buff=0.1)
         
         # BF₃ (boron trifluoride) - the ACID
@@ -59,12 +59,12 @@ class MechanismAdduct(Scene):
         empty_orbital.next_to(bf3, UP, buff=0.3)
         
         # Label showing electron deficiency
-        empty_label = Text("empty\norbital", font_size=16, color=RED)
+        empty_label = Text("empty\norbital", font_size=20, color=RED)
         empty_label.next_to(empty_orbital, UP, buff=0.1)
         
         bf3_label = Text("Lewis Acid", font_size=24, color=RED, weight=BOLD)
         bf3_label.next_to(bf3, DOWN, buff=0.5)
-        bf3_sublabel = Text("(Electron pair acceptor)", font_size=18, color=RED)
+        bf3_sublabel = Text("(Electron pair acceptor)", font_size=20, color=RED)
         bf3_sublabel.next_to(bf3_label, DOWN, buff=0.1)
         
         # Show both molecules
@@ -256,28 +256,31 @@ class MechanismAdduct(Scene):
             FadeOut(bond_explanation)
         )
         
-        key_concept_box = Rectangle(
-            width=12,
-            height=2.5,
-            color=YELLOW,
-            stroke_width=3,
-            fill_opacity=0.1,
-            fill_color=YELLOW
-        )
-        key_concept_box.to_edge(DOWN, buff=0.5)
-        
+        # Create text first for proper box sizing
         key_concept_title = Text("KEY CONCEPT:", font_size=28, color=YELLOW, weight=BOLD)
-        key_concept_title.move_to(key_concept_box.get_center() + UP * 0.6)
         
         key_concept_text = Text(
             "The product is NOT a conjugate acid-base pair,\nbut a single combined molecule called an ADDUCT",
             font_size=22,
             color=WHITE
         )
-        key_concept_text.move_to(key_concept_box.get_center() + DOWN * 0.3)
         
+        # Group text to measure total dimensions
+        key_concept_content = VGroup(key_concept_title, key_concept_text).arrange(DOWN, buff=0.4)
+        key_concept_content.to_edge(DOWN, buff=0.8)
+        
+        # Background isolation with 85% black opacity
+        key_concept_bg = Rectangle(
+            width=key_concept_content.width + 1.0,
+            height=key_concept_content.height + 0.6,
+            fill_color=BLACK,
+            fill_opacity=0.85,
+            stroke_width=3,
+            stroke_color=YELLOW
+        )
+        key_concept_bg.move_to(key_concept_content.get_center())
         self.play(
-            Create(key_concept_box),
+            FadeIn(key_concept_bg),
             Write(key_concept_title)
         )
         self.play(Write(key_concept_text))
