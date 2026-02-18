@@ -1,6 +1,64 @@
-# AI-Driven Manim Educational Content: A Proof of Concept
+# AI-Driven Educational Content: Manim Proof of Concept
 
-## Project Purpose
+## Project Status Update (February 2026)
+
+### Evaluation Results: Manim Friction Points Identified
+
+After completing 5 sections of Lewis Acid-Base Theory animations, we've identified significant workflow friction points that may limit Manim's suitability for this educational content production pipeline:
+
+**Friction Points Discovered:**
+1. **Layout complexity**: Coordinate-based positioning requires trial-and-error for element spacing
+2. **No collision detection**: Manual calculations needed to prevent text overlaps
+3. **Render-test-adjust cycle**: 30+ seconds per render to verify visual changes
+4. **Tool-content mismatch**: Manim excels at mathematical visualizations (3D graphs, calculus, transformations), but most educational chemistry content needs simple layouts, text, and basic animations
+5. **WYSIWYG absence**: Cannot see layout changes without full renders
+
+**What Worked Well:**
+- Programmatic control enables version control and reproducibility
+- Python-based approach allows AI to generate complete scenes
+- Final output quality is excellent (1080p60)
+- Chemical formulas render accurately via LaTeX
+
+**What Didn't Work Well:**
+- Hours spent adjusting coordinates that would be seconds of drag-and-drop in PowerPoint
+- Text overlap debugging required multiple render cycles
+- Simple animations (FadeIn, Write, arrows) don't justify Manim's complexity
+- No visual feedback until full render completes
+
+### Alternative Workflow Exploration (Next Phase)
+
+Given that **17 out of 18 courses** require straightforward educational content (not complex mathematical visualizations), we're evaluating Markdown-based presentation tools with better AI integration:
+
+**Candidate Tools for Testing:**
+1. **Marp** - Markdown → Slides with instant preview in VS Code
+2. **Reveal.js** - HTML/CSS presentations from Markdown
+3. **Slidev** - Vue-based presentations with interactive components
+
+**Why These May Fit Better:**
+- ✅ Instant visual feedback (no render time)
+- ✅ AI generates Markdown, human reviews/adjusts visually
+- ✅ WYSIWYG editing in VS Code
+- ✅ Export to PDF, HTML, or video as needed
+- ✅ Git-based version control maintained
+- ✅ Lower learning curve for content creators
+
+**Manim Reserved For:**
+- The 1 University Physics course requiring calculus visualizations
+- Complex 3D molecular structures needing precision
+- Mathematical animation where Manim's strengths apply
+
+### Next Experiment
+
+Compare Section 3 (Paradigm Shift) implementation:
+- **Current**: Manim version (completed, 6 render cycles)
+- **Proposed**: Marp version (to be created)
+- **Metrics**: Time to completion, ease of edits, stakeholder review process
+
+**Goal**: Determine if Markdown-based workflow reduces content production friction while maintaining quality and AI collaboration benefits.
+
+---
+
+## Original Project Purpose
 
 This repository represents an experimental proof-of-concept to evaluate whether AI-assisted development can produce scientifically and mathematically accurate video content for educational courses using Manim (Mathematical Animation Engine).
 
